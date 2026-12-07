@@ -3,44 +3,43 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
-<meta name="theme-color" content="#080b14">
+<meta name="theme-color" content="#05061a">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <title>Questline — Your Paladin's Journey</title>
 <link rel="manifest" href="manifest.json">
 <style>
 :root {
-  --bg: #080b14;
-  --bg2: #0d1220;
-  --surface: #131a2a;
-  --surface2: #1c2438;
-  --surface3: #242f48;
-  --border: #2a3450;
-  --border-light: #3a4668;
-  --text: #e8ecf5;
-  --dim: #7d8aa8;
-  --dim2: #5a6484;
-  --accent: #7c9eff;
-  --accent-glow: rgba(124,158,255,0.5);
-  --gold: #f0c674;
-  --gold-bright: #ffd88a;
-  --gold-glow: rgba(240,198,116,0.4);
-  --health: #5ec27a;
-  --work: #f0a04b;
-  --studies: #5b9bd5;
-  --personal: #a78bfa;
-  --rel: #f28c8c;
-  --str: #e5534b;
-  --int: #5b9bd5;
-  --wis: #a78bfa;
-  --cha: #f28c8c;
-  --vit: #5ec27a;
-  --dex: #f0c674;
+  --bg: #05061a;
+  --bg2: #0a0a1f;
+  --surface: #131030;
+  --surface2: #1a1640;
+  --surface3: #221c50;
+  --border: #2f2860;
+  --border-light: #443890;
+  --text: #f0eaf8;
+  --dim: #8a80a8;
+  --dim2: #5f5678;
+  --gold: #ffd700;
+  --gold-bright: #ffed8a;
+  --gold-glow: rgba(255,215,0,0.4);
+  --purple: #a855f7;
+  --purple-glow: rgba(168,85,247,0.4);
+  --health: #10b981;
+  --work: #f59e0b;
+  --studies: #3b82f6;
+  --personal: #a855f7;
+  --rel: #f43f5e;
+  --str: #ef4444;
+  --int: #3b82f6;
+  --wis: #a855f7;
+  --cha: #f43f5e;
+  --vit: #10b981;
+  --dex: #f59e0b;
 }
 * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
 html, body {
   margin: 0; padding: 0;
-  background: var(--bg);
   color: var(--text);
   font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", system-ui, sans-serif;
   overscroll-behavior-y: none;
@@ -53,32 +52,60 @@ body {
   padding-bottom: 100px;
   position: relative;
   overflow-x: hidden;
-}
-
-/* Ambient stars */
-body::before, body::after {
-  content: '';
-  position: fixed; inset: 0;
-  pointer-events: none;
+  background:
+    radial-gradient(ellipse 80% 25% at 50% 105%, rgba(255,140,50,0.18) 0%, transparent 60%),
+    radial-gradient(circle at 85% 8%, rgba(255,230,180,0.1) 0%, transparent 20%),
+    radial-gradient(ellipse 40% 30% at 15% 40%, rgba(120,80,220,0.07) 0%, transparent 60%),
+    radial-gradient(ellipse 50% 40% at 85% 70%, rgba(200,100,220,0.04) 0%, transparent 60%),
+    linear-gradient(180deg, #05061a 0%, #0d0a24 40%, #150a28 70%, #1a0a22 100%);
+  background-attachment: fixed;
   z-index: 0;
 }
 body::before {
-  background:
-    radial-gradient(1px 1px at 20% 15%, rgba(255,255,255,0.5), transparent 50%),
-    radial-gradient(1px 1px at 80% 25%, rgba(255,255,255,0.35), transparent 50%),
-    radial-gradient(1.5px 1.5px at 45% 60%, rgba(240,198,116,0.4), transparent 50%),
-    radial-gradient(1px 1px at 60% 80%, rgba(255,255,255,0.3), transparent 50%),
-    radial-gradient(1px 1px at 15% 70%, rgba(124,158,255,0.4), transparent 50%),
-    radial-gradient(1.2px 1.2px at 90% 55%, rgba(255,255,255,0.4), transparent 50%);
-  animation: twinkle 6s ease-in-out infinite alternate;
-}
-body::after {
-  background: radial-gradient(circle at 50% 0%, rgba(124,158,255,0.06) 0%, transparent 50%),
-              radial-gradient(circle at 100% 100%, rgba(240,198,116,0.04) 0%, transparent 40%);
+  content: '';
+  position: fixed; inset: 0;
+  pointer-events: none;
+  background-image:
+    radial-gradient(1px 1px at 15% 10%, #fff, transparent),
+    radial-gradient(1px 1px at 30% 20%, #fff, transparent),
+    radial-gradient(1px 1px at 70% 15%, #fff, transparent),
+    radial-gradient(1px 1px at 85% 30%, #fff, transparent),
+    radial-gradient(1px 1px at 45% 8%, #fff, transparent),
+    radial-gradient(1.2px 1.2px at 60% 25%, rgba(255,240,200,0.9), transparent),
+    radial-gradient(1px 1px at 25% 35%, rgba(180,180,255,0.7), transparent),
+    radial-gradient(1px 1px at 90% 45%, #fff, transparent),
+    radial-gradient(1px 1px at 5% 55%, #fff, transparent),
+    radial-gradient(1.5px 1.5px at 55% 5%, rgba(255,215,0,0.6), transparent);
+  animation: twinkle 5s ease-in-out infinite;
+  opacity: 0.55;
+  z-index: 0;
 }
 @keyframes twinkle {
-  0% { opacity: 0.6; }
-  100% { opacity: 1; }
+  0%, 100% { opacity: 0.5; }
+  50% { opacity: 0.75; }
+}
+
+.fireflies {
+  position: fixed; inset: 0;
+  pointer-events: none;
+  z-index: 1;
+  overflow: hidden;
+}
+.firefly {
+  position: absolute;
+  width: 3px; height: 3px;
+  border-radius: 50%;
+  background: #ffd700;
+  box-shadow: 0 0 8px #ffd700, 0 0 14px rgba(255,215,0,0.5);
+  opacity: 0;
+  animation: floatUp 8s ease-in-out infinite;
+}
+@keyframes floatUp {
+  0% { opacity: 0; transform: translate(0, 0); }
+  20% { opacity: 1; }
+  50% { opacity: 0.85; transform: translate(12px, -40px); }
+  80% { opacity: 0.5; transform: translate(-8px, -80px); }
+  100% { opacity: 0; transform: translate(0, -110px); }
 }
 
 button { font-family: inherit; color: inherit; border: none; background: none; cursor: pointer; }
@@ -86,58 +113,70 @@ input, textarea, select { font-family: inherit; color: var(--text); }
 input::-webkit-outer-spin-button, input::-webkit-inner-spin-button { -webkit-appearance: none; margin: 0; }
 input[type=number] { -moz-appearance: textfield; }
 
-/* ========== HEADER / CHARACTER CARD ========== */
+/* ========== HEADER ========== */
 .card-header {
-  background: linear-gradient(165deg, rgba(19,26,42,0.95) 0%, rgba(13,18,32,0.95) 100%);
+  background: linear-gradient(165deg, rgba(19,16,48,0.92) 0%, rgba(10,10,31,0.92) 100%);
   border-bottom: 1px solid var(--border);
-  padding: 18px 18px 20px;
+  padding: 16px 18px 18px;
   position: sticky; top: 0; z-index: 10;
   backdrop-filter: blur(20px);
   -webkit-backdrop-filter: blur(20px);
 }
-.char-row { display: flex; gap: 15px; align-items: center; }
+.char-row { display: flex; gap: 14px; align-items: center; }
 .avatar-wrap {
   position: relative;
-  width: 64px; height: 64px;
+  width: 66px; height: 66px;
   border-radius: 50%;
-  background: radial-gradient(circle at 35% 30%, #2a3350 0%, #131a2a 85%);
-  border: 2px solid var(--accent);
+  background: radial-gradient(circle at 35% 30%, #241e50 0%, #0a0a1f 85%);
+  border: 2px solid var(--gold);
   flex-shrink: 0;
   overflow: hidden;
-  box-shadow: 0 0 20px var(--accent-glow);
+  box-shadow: 0 0 20px var(--gold-glow);
   transition: border-color 0.6s, box-shadow 0.6s;
+  display: flex; align-items: center; justify-content: center;
+  padding: 4px;
 }
 .avatar-wrap::after {
   content: '';
-  position: absolute; inset: -8px;
+  position: absolute; inset: -10px;
   border-radius: 50%;
   background: radial-gradient(circle, transparent 55%, currentColor 100%);
   opacity: 0.15;
-  animation: auraPulse 3s ease-in-out infinite;
+  animation: auraPulse 3.5s ease-in-out infinite;
   pointer-events: none;
   color: inherit;
+  z-index: 0;
 }
 @keyframes auraPulse {
-  0%, 100% { opacity: 0.1; }
-  50% { opacity: 0.28; }
+  0%, 100% { opacity: 0.1; transform: scale(0.95); }
+  50% { opacity: 0.3; transform: scale(1.05); }
 }
-.avatar-wrap svg { width: 100%; height: 100%; display: block; position: relative; z-index: 1; }
-
+.avatar-wrap svg {
+  width: 100%; height: 100%;
+  display: block;
+  position: relative; z-index: 1;
+  animation: breathe 3.5s ease-in-out infinite;
+  image-rendering: pixelated;
+}
+@keyframes breathe {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-1px); }
+}
 .char-info { flex: 1; min-width: 0; }
 .char-name { font-size: 17px; font-weight: 700; letter-spacing: 0.2px; }
 .char-title { font-size: 11px; color: var(--gold); font-weight: 700; letter-spacing: 1px; text-transform: uppercase; margin-top: 3px; }
 .exp-bar {
-  height: 9px; background: #050810;
+  height: 9px; background: #02010a;
   border-radius: 5px; overflow: hidden;
   margin-top: 10px; border: 1px solid var(--border);
   position: relative;
 }
 .exp-fill {
   height: 100%;
-  background: linear-gradient(90deg, #5b9bd5 0%, var(--accent) 50%, var(--gold) 100%);
+  background: linear-gradient(90deg, var(--purple) 0%, #7c9eff 40%, var(--gold) 100%);
   width: 0%;
   transition: width 0.8s cubic-bezier(.4,0,.2,1);
-  box-shadow: 0 0 12px var(--accent-glow);
+  box-shadow: 0 0 12px var(--gold-glow);
   border-radius: 5px;
   position: relative;
   overflow: hidden;
@@ -145,7 +184,7 @@ input[type=number] { -moz-appearance: textfield; }
 .exp-fill::after {
   content: '';
   position: absolute; inset: 0;
-  background: linear-gradient(90deg, transparent, rgba(255,255,255,0.4), transparent);
+  background: linear-gradient(90deg, transparent, rgba(255,255,255,0.5), transparent);
   animation: shimmer 2.5s linear infinite;
 }
 @keyframes shimmer {
@@ -155,7 +194,7 @@ input[type=number] { -moz-appearance: textfield; }
 .exp-text { font-size: 11px; color: var(--dim); margin-top: 5px; font-weight: 500; }
 
 .stats-row {
-  display: flex; gap: 7px; margin-top: 15px;
+  display: flex; gap: 7px; margin-top: 14px;
   overflow-x: auto;
   padding-bottom: 2px;
   scrollbar-width: none;
@@ -171,25 +210,21 @@ input[type=number] { -moz-appearance: textfield; }
   display: flex; align-items: center; gap: 5px;
   transition: all 0.3s;
 }
-.stat-pill .sp-dot {
-  width: 5px; height: 5px; border-radius: 50%;
-  background: currentColor;
-  box-shadow: 0 0 6px currentColor;
-}
-.stat-pill[data-stat="STR"] { color: var(--str); border-color: rgba(229,83,75,0.35); }
-.stat-pill[data-stat="INT"] { color: var(--int); border-color: rgba(91,155,213,0.35); }
-.stat-pill[data-stat="WIS"] { color: var(--wis); border-color: rgba(167,139,250,0.35); }
-.stat-pill[data-stat="CHA"] { color: var(--cha); border-color: rgba(242,140,140,0.35); }
-.stat-pill[data-stat="VIT"] { color: var(--vit); border-color: rgba(94,194,122,0.35); }
-.stat-pill[data-stat="DEX"] { color: var(--dex); border-color: rgba(240,198,116,0.35); }
+.stat-pill .sp-dot { width: 5px; height: 5px; border-radius: 50%; background: currentColor; box-shadow: 0 0 6px currentColor; }
+.stat-pill[data-stat="STR"] { color: var(--str); border-color: rgba(239,68,68,0.35); }
+.stat-pill[data-stat="INT"] { color: var(--int); border-color: rgba(59,130,246,0.35); }
+.stat-pill[data-stat="WIS"] { color: var(--wis); border-color: rgba(168,85,247,0.35); }
+.stat-pill[data-stat="CHA"] { color: var(--cha); border-color: rgba(244,63,94,0.35); }
+.stat-pill[data-stat="VIT"] { color: var(--vit); border-color: rgba(16,185,129,0.35); }
+.stat-pill[data-stat="DEX"] { color: var(--dex); border-color: rgba(245,158,11,0.35); }
 
 /* ========== VIEWS ========== */
 .view {
-  padding: 18px 16px 100px;
+  padding: 16px 14px 100px;
   display: none;
   animation: viewIn 0.3s cubic-bezier(.4,0,.2,1);
   position: relative;
-  z-index: 1;
+  z-index: 2;
 }
 .view.active { display: block; }
 @keyframes viewIn {
@@ -197,168 +232,181 @@ input[type=number] { -moz-appearance: textfield; }
   to { opacity: 1; transform: translateY(0); }
 }
 
-.greeting {
-  font-size: 13px; color: var(--dim);
-  margin-bottom: 22px;
-  font-weight: 500;
-}
+.greeting { font-size: 13px; color: var(--dim); margin-bottom: 18px; font-weight: 500; }
 .greeting strong {
   color: var(--text); font-size: 20px;
   display: block; margin-bottom: 4px;
-  font-weight: 700;
-  letter-spacing: -0.2px;
+  font-weight: 700; letter-spacing: -0.2px;
 }
 
 .section-title {
   font-size: 10px; font-weight: 800;
   color: var(--dim2); text-transform: uppercase;
   letter-spacing: 1.5px;
-  margin: 26px 0 11px;
+  margin: 22px 0 10px;
   display: flex; align-items: center; gap: 8px;
 }
 .section-title::after {
   content: '';
-  flex: 1;
-  height: 1px;
+  flex: 1; height: 1px;
   background: linear-gradient(90deg, var(--border), transparent);
 }
 .section-title:first-child { margin-top: 0; }
 
-/* ========== TRACKER CARDS ========== */
-.tracker-card {
-  background: linear-gradient(160deg, var(--surface) 0%, var(--surface2) 100%);
+/* ========== COMPACT TRACKERS ========== */
+.trackers-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  margin-bottom: 4px;
+}
+.tracker-mini {
+  background: linear-gradient(160deg, rgba(30,26,70,0.9) 0%, rgba(20,18,50,0.9) 100%);
   border: 1px solid var(--border);
-  border-radius: 16px;
-  padding: 14px 16px;
-  margin-bottom: 10px;
-  transition: border-color 0.3s, transform 0.1s;
+  border-radius: 14px;
+  padding: 11px 12px;
+  transition: all 0.3s;
   position: relative;
   overflow: hidden;
+  display: flex; flex-direction: column;
 }
-.tracker-card.rewarded {
-  border-color: rgba(94,194,122,0.6);
-  background: linear-gradient(160deg, #142a1c 0%, var(--surface2) 100%);
+.tracker-mini.rewarded {
+  border-color: rgba(16,185,129,0.5);
+  background: linear-gradient(160deg, rgba(20,70,50,0.4) 0%, rgba(20,18,50,0.9) 100%);
 }
-.tracker-card.rewarded::before {
+.tracker-mini.rewarded::before {
   content: '';
   position: absolute; top: 0; left: 0; right: 0; height: 2px;
   background: linear-gradient(90deg, var(--health), var(--gold));
 }
-
-.tc-header {
-  display: flex; align-items: center; gap: 10px;
-  margin-bottom: 10px;
+.tm-top {
+  display: flex; align-items: center; gap: 6px;
+  margin-bottom: 6px;
 }
-.tc-icon { font-size: 22px; flex-shrink: 0; }
-.tc-body { flex: 1; }
-.tc-label {
-  font-size: 12px; color: var(--dim);
-  font-weight: 600; letter-spacing: 0.3px;
-}
-.tc-value {
-  font-size: 20px; font-weight: 800;
-  color: var(--text);
-  display: flex; align-items: baseline; gap: 4px;
-  margin-top: 1px;
-}
-.tc-value .tc-target { font-size: 12px; color: var(--dim2); font-weight: 600; }
-.tc-exp {
-  font-size: 10px; font-weight: 800; letter-spacing: 0.5px;
-  padding: 3px 8px; border-radius: 10px;
-  background: rgba(240,198,116,0.12);
-  color: var(--gold);
-  flex-shrink: 0;
-}
-.tc-exp.claimed {
-  background: rgba(94,194,122,0.15);
-  color: var(--health);
-}
-
-.tc-progress {
-  height: 6px;
-  background: #050810;
-  border-radius: 3px;
-  overflow: hidden;
-  margin-bottom: 10px;
-  border: 1px solid var(--border);
-}
-.tc-progress-fill {
-  height: 100%;
-  border-radius: 3px;
-  transition: width 0.6s cubic-bezier(.4,0,.2,1);
-  background: linear-gradient(90deg, var(--accent), var(--gold));
-}
-.tc-progress-fill.done {
-  background: linear-gradient(90deg, var(--health), var(--gold));
-}
-
-.tc-actions {
-  display: flex; gap: 6px;
-  flex-wrap: wrap;
-}
-.tc-btn {
+.tm-icon { font-size: 15px; flex-shrink: 0; }
+.tm-label {
+  font-size: 9px; font-weight: 800;
+  letter-spacing: 1px; color: var(--dim);
+  text-transform: uppercase;
   flex: 1;
-  min-width: 60px;
-  padding: 9px 8px;
-  background: var(--surface3);
-  border: 1px solid var(--border-light);
-  border-radius: 10px;
-  font-size: 13px; font-weight: 700;
+}
+.tm-exp {
+  font-size: 9px; font-weight: 800;
+  color: var(--gold);
+  background: rgba(255,215,0,0.1);
+  padding: 2px 5px; border-radius: 6px;
+  letter-spacing: 0.3px;
+}
+.tm-exp.claimed { color: var(--health); background: rgba(16,185,129,0.15); }
+.tm-value-row {
+  display: flex; align-items: baseline; gap: 3px;
+  margin-bottom: 6px;
+}
+.tm-input {
+  background: transparent;
+  border: none;
+  border-bottom: 1px solid transparent;
+  color: var(--text);
+  font-size: 20px; font-weight: 800;
+  letter-spacing: -0.5px;
+  padding: 0;
+  outline: none;
+  font-family: inherit;
+  width: 100%;
+  transition: border-color 0.2s;
+}
+.tm-input:focus { border-bottom-color: var(--gold); }
+.tm-target { font-size: 10px; color: var(--dim2); font-weight: 700; flex-shrink: 0; }
+.tm-progress {
+  height: 4px;
+  background: #02010a;
+  border-radius: 2px;
+  overflow: hidden;
+  margin-bottom: 8px;
+}
+.tm-fill {
+  height: 100%;
+  background: linear-gradient(90deg, var(--purple), var(--gold));
+  border-radius: 2px;
+  transition: width 0.5s;
+}
+.tm-fill.done { background: linear-gradient(90deg, var(--health), var(--gold)); }
+.tm-actions { display: flex; gap: 4px; margin-top: auto; }
+.tm-btn {
+  flex: 1;
+  padding: 7px 4px;
+  background: rgba(255,255,255,0.05);
+  border: 1px solid var(--border);
+  border-radius: 7px;
+  font-size: 11px; font-weight: 800;
   color: var(--text);
   transition: all 0.15s;
   letter-spacing: 0.2px;
 }
-.tc-btn:active {
-  transform: scale(0.95);
-  background: var(--accent);
+.tm-btn:active {
+  background: var(--gold);
   color: var(--bg);
-  border-color: var(--accent);
+  border-color: var(--gold);
+  transform: scale(0.94);
 }
-.tc-btn.tc-btn-minus {
-  flex: 0 0 auto;
-  min-width: 42px;
-  font-size: 16px;
-  color: var(--dim);
+
+/* ========== COLLAPSIBLE SECTIONS ========== */
+.section-toggle {
+  width: 100%;
+  display: flex; align-items: center; gap: 8px;
+  padding: 10px 12px;
+  background: linear-gradient(160deg, rgba(30,26,70,0.7) 0%, rgba(20,18,50,0.7) 100%);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  margin: 18px 0 8px;
+  transition: all 0.2s;
 }
-.tc-input {
-  flex: 1;
-  min-width: 80px;
-  padding: 9px 10px;
-  background: var(--surface3);
-  border: 1px solid var(--border-light);
+.section-toggle:active { transform: scale(0.99); }
+.section-toggle .st-label {
+  font-size: 10px; font-weight: 800;
+  color: var(--dim); letter-spacing: 1.5px;
+  text-transform: uppercase;
+  flex: 1; text-align: left;
+}
+.section-toggle .st-count {
+  font-size: 11px; font-weight: 800;
+  color: var(--gold);
+  padding: 2px 8px;
+  background: rgba(255,215,0,0.1);
   border-radius: 10px;
-  font-size: 14px; font-weight: 700;
-  color: var(--text);
-  text-align: center;
-  outline: none;
-  transition: border-color 0.15s;
 }
-.tc-input:focus { border-color: var(--accent); }
+.section-toggle .chevron {
+  font-size: 14px;
+  color: var(--dim);
+  transition: transform 0.25s;
+}
+.section-toggle.open .chevron { transform: rotate(180deg); }
+.section-toggle.open .st-label { color: var(--gold-bright); }
+
+.collapse-content {
+  max-height: 0;
+  overflow: hidden;
+  transition: max-height 0.35s cubic-bezier(.4,0,.2,1);
+}
+.collapse-content.open { max-height: 1500px; }
 
 /* ========== TASK LIST ========== */
-.task-list { display: flex; flex-direction: column; gap: 8px; }
+.task-list { display: flex; flex-direction: column; gap: 8px; padding-top: 4px; }
 .task-item {
   display: flex; align-items: center; gap: 12px;
   background: linear-gradient(160deg, var(--surface) 0%, var(--surface2) 100%);
   border: 1px solid var(--border);
   border-radius: 14px;
-  padding: 14px 15px;
+  padding: 13px 15px;
   transition: all 0.2s;
   cursor: pointer;
   user-select: none;
   position: relative;
   overflow: hidden;
 }
-.task-item:active {
-  transform: scale(0.985);
-  border-color: var(--border-light);
-}
-.task-item.done {
-  opacity: 0.45;
-  background: var(--surface2);
-}
+.task-item:active { transform: scale(0.985); border-color: var(--border-light); }
+.task-item.done { opacity: 0.45; background: var(--surface2); }
 .task-item.done .task-title { text-decoration: line-through; color: var(--dim); }
-
 .check {
   width: 24px; height: 24px; flex-shrink: 0;
   border-radius: 8px;
@@ -368,13 +416,12 @@ input[type=number] { -moz-appearance: textfield; }
   background: transparent;
 }
 .task-item.done .check {
-  background: var(--accent);
-  border-color: var(--accent);
-  transform: rotate(0deg) scale(1);
-  box-shadow: 0 0 12px var(--accent-glow);
+  background: var(--gold);
+  border-color: var(--gold);
+  box-shadow: 0 0 12px var(--gold-glow);
 }
 .task-item.done .check::after {
-  content: "✓"; color: #050810; font-weight: 900; font-size: 15px;
+  content: "✓"; color: #05061a; font-weight: 900; font-size: 15px;
   animation: checkPop 0.3s cubic-bezier(.4,0,.2,1);
 }
 @keyframes checkPop {
@@ -382,7 +429,6 @@ input[type=number] { -moz-appearance: textfield; }
   70% { transform: scale(1.2); }
   100% { transform: scale(1); }
 }
-
 .task-body { flex: 1; min-width: 0; }
 .task-title { font-size: 14px; font-weight: 600; letter-spacing: -0.1px; }
 .task-meta {
@@ -393,7 +439,7 @@ input[type=number] { -moz-appearance: textfield; }
 .cat-dot { width: 6px; height: 6px; border-radius: 50%; display: inline-block; }
 .task-exp {
   font-size: 11px; font-weight: 800; color: var(--gold);
-  background: rgba(240,198,116,0.1);
+  background: rgba(255,215,0,0.1);
   padding: 3px 9px; border-radius: 10px;
   flex-shrink: 0;
   letter-spacing: 0.3px;
@@ -405,20 +451,20 @@ input[type=number] { -moz-appearance: textfield; }
   right: 18px; bottom: 108px;
   width: 54px; height: 54px;
   border-radius: 50%;
-  background: linear-gradient(145deg, var(--accent), #5b7cd5);
-  color: #050810;
+  background: linear-gradient(145deg, var(--gold), #c79a4b);
+  color: #0a0a1f;
   font-size: 28px; font-weight: 700;
   display: flex; align-items: center; justify-content: center;
-  box-shadow: 0 8px 24px rgba(124,158,255,0.5), inset 0 1px 0 rgba(255,255,255,0.3);
+  box-shadow: 0 8px 24px var(--gold-glow), inset 0 1px 0 rgba(255,255,255,0.4);
   z-index: 20;
   transition: transform 0.15s;
 }
 .fab:active { transform: scale(0.9) rotate(90deg); }
 
-/* ========== END DAY BUTTON ========== */
+/* ========== END DAY ========== */
 .end-day-btn {
   width: 100%;
-  margin-top: 28px;
+  margin-top: 26px;
   padding: 16px;
   border-radius: 14px;
   background: linear-gradient(145deg, var(--gold), #c79a4b);
@@ -427,7 +473,7 @@ input[type=number] { -moz-appearance: textfield; }
   font-size: 13px;
   letter-spacing: 1px;
   text-transform: uppercase;
-  box-shadow: 0 6px 20px rgba(240,198,116,0.35), inset 0 1px 0 rgba(255,255,255,0.4);
+  box-shadow: 0 6px 20px var(--gold-glow), inset 0 1px 0 rgba(255,255,255,0.4);
   transition: transform 0.15s;
   display: flex; align-items: center; justify-content: center; gap: 8px;
 }
@@ -437,7 +483,7 @@ input[type=number] { -moz-appearance: textfield; }
 .nav {
   position: fixed;
   left: 0; right: 0; bottom: 0;
-  background: rgba(8,11,20,0.92);
+  background: rgba(5,6,26,0.95);
   backdrop-filter: blur(20px);
   -webkit-backdrop-filter: blur(20px);
   border-top: 1px solid var(--border);
@@ -453,17 +499,14 @@ input[type=number] { -moz-appearance: textfield; }
   letter-spacing: 0.3px;
   transition: color 0.25s;
 }
-.nav-btn .nav-icon {
-  font-size: 22px; line-height: 1;
-  transition: transform 0.2s;
-}
-.nav-btn.active { color: var(--accent); }
-.nav-btn.active .nav-icon { transform: scale(1.15); }
+.nav-btn .nav-icon { font-size: 22px; line-height: 1; transition: transform 0.2s; }
+.nav-btn.active { color: var(--gold); }
+.nav-btn.active .nav-icon { transform: scale(1.15); filter: drop-shadow(0 0 6px var(--gold-glow)); }
 
 /* ========== MODAL ========== */
 .modal-overlay {
   position: fixed; inset: 0;
-  background: rgba(0,0,0,0.75);
+  background: rgba(0,0,0,0.8);
   backdrop-filter: blur(6px);
   -webkit-backdrop-filter: blur(6px);
   display: none;
@@ -475,14 +518,14 @@ input[type=number] { -moz-appearance: textfield; }
 .modal-overlay.show { display: flex; animation: fadeIn 0.25s; }
 @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
 .modal {
-  background: linear-gradient(160deg, var(--surface) 0%, var(--surface2) 100%);
+  background: linear-gradient(160deg, var(--surface2) 0%, var(--surface) 100%);
   border: 1px solid var(--border-light);
   border-radius: 22px 22px 18px 18px;
   width: 100%; max-width: 460px;
   padding: 24px;
   animation: slideUp 0.35s cubic-bezier(.4,0,.2,1);
   max-height: 85vh; overflow-y: auto;
-  box-shadow: 0 -20px 60px rgba(0,0,0,0.5);
+  box-shadow: 0 -20px 60px rgba(0,0,0,0.6), 0 0 40px rgba(168,85,247,0.1);
 }
 @keyframes slideUp { from { transform: translateY(100%); } to { transform: translateY(0); } }
 .modal h3 { margin: 0 0 6px; font-size: 20px; font-weight: 700; letter-spacing: -0.3px; }
@@ -505,18 +548,18 @@ input[type=number] { -moz-appearance: textfield; }
   outline: none;
   transition: border-color 0.2s;
 }
-.field input:focus, .field select:focus, .field textarea:focus { border-color: var(--accent); }
+.field input:focus, .field select:focus, .field textarea:focus { border-color: var(--gold); }
 .field textarea { resize: vertical; min-height: 110px; line-height: 1.5; }
 
 .btn-primary {
   width: 100%; padding: 15px;
-  background: linear-gradient(145deg, var(--accent), #5b7cd5);
-  color: #050810;
+  background: linear-gradient(145deg, var(--gold), #c79a4b);
+  color: #0a0a1f;
   font-weight: 800; font-size: 14px;
   border-radius: 14px;
   text-transform: uppercase;
   letter-spacing: 0.8px;
-  box-shadow: 0 4px 16px rgba(124,158,255,0.35);
+  box-shadow: 0 4px 16px var(--gold-glow);
   transition: transform 0.15s;
 }
 .btn-primary:active { transform: scale(0.98); }
@@ -528,11 +571,10 @@ input[type=number] { -moz-appearance: textfield; }
   text-align: center;
 }
 
-/* ========== NPC END DAY ========== */
 .npc-box { display: flex; gap: 12px; margin-bottom: 18px; }
 .npc-avatar {
   width: 48px; height: 48px; border-radius: 50%;
-  background: linear-gradient(145deg, #4a5a8e, #2a3350);
+  background: linear-gradient(145deg, #4a3a8e, #2a2050);
   border: 2px solid var(--gold);
   display: flex; align-items: center; justify-content: center;
   font-size: 24px; flex-shrink: 0;
@@ -545,7 +587,7 @@ input[type=number] { -moz-appearance: textfield; }
   font-size: 14px;
   line-height: 1.55;
 }
-.npc-speech strong { color: var(--gold); font-size: 12px; letter-spacing: 0.5px; display: block; margin-bottom: 4px; text-transform: uppercase; }
+.npc-speech strong { color: var(--gold); font-size: 11px; letter-spacing: 0.8px; display: block; margin-bottom: 4px; text-transform: uppercase; }
 
 /* ========== TOAST ========== */
 .toast-container {
@@ -572,7 +614,7 @@ input[type=number] { -moz-appearance: textfield; }
 /* ========== LEVEL UP ========== */
 .levelup-overlay {
   position: fixed; inset: 0;
-  background: radial-gradient(circle at 50% 40%, rgba(240,198,116,0.3), rgba(0,0,0,0.92));
+  background: radial-gradient(circle at 50% 40%, rgba(255,215,0,0.3), rgba(0,0,0,0.92));
   display: none;
   align-items: center; justify-content: center;
   z-index: 300;
@@ -584,7 +626,7 @@ input[type=number] { -moz-appearance: textfield; }
 .levelup-overlay.show { display: flex; }
 .levelup-title {
   font-size: 48px; font-weight: 900;
-  background: linear-gradient(135deg, #f0c674, #f0a04b, #ffd88a, #f0c674);
+  background: linear-gradient(135deg, #ffd700, #f0a04b, #ffed8a, #ffd700);
   background-size: 200% 200%;
   -webkit-background-clip: text;
   background-clip: text;
@@ -601,18 +643,23 @@ input[type=number] { -moz-appearance: textfield; }
 
 /* ========== CHARACTER VIEW ========== */
 .big-avatar-wrap {
-  width: 180px; height: 180px;
-  margin: 24px auto 16px;
+  width: 190px; height: 190px;
+  margin: 24px auto 18px;
   border-radius: 50%;
-  background: radial-gradient(circle, #2a3350 0%, #131a2a 85%);
-  border: 3px solid var(--accent);
-  box-shadow: 0 0 50px var(--accent-glow), inset 0 0 30px rgba(124,158,255,0.1);
+  background: radial-gradient(circle, #241e50 0%, #0a0a1f 85%);
+  border: 3px solid var(--gold);
+  box-shadow: 0 0 50px var(--gold-glow), inset 0 0 30px rgba(168,85,247,0.1);
   overflow: hidden;
   position: relative;
   transition: border-color 0.6s, box-shadow 0.6s;
+  display: flex; align-items: center; justify-content: center;
+  padding: 12px;
 }
-.big-avatar-wrap svg { width: 100%; height: 100%; }
-
+.big-avatar-wrap svg {
+  width: 100%; height: 100%;
+  image-rendering: pixelated;
+  animation: breathe 4s ease-in-out infinite;
+}
 .stat-grid {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
@@ -625,28 +672,11 @@ input[type=number] { -moz-appearance: textfield; }
   border-radius: 14px;
   padding: 15px 10px;
   text-align: center;
-  transition: transform 0.15s;
 }
-.stat-box .sb-label {
-  font-size: 10px; font-weight: 800; letter-spacing: 1.3px;
-  text-transform: uppercase;
-}
-.stat-box .sb-val {
-  font-size: 26px; font-weight: 800; margin-top: 4px;
-  letter-spacing: -0.5px;
-}
-.stat-box .sb-progress {
-  height: 3px;
-  background: #050810;
-  border-radius: 2px;
-  margin-top: 8px;
-  overflow: hidden;
-}
-.stat-box .sb-progress-fill {
-  height: 100%;
-  border-radius: 2px;
-  transition: width 0.5s;
-}
+.stat-box .sb-label { font-size: 10px; font-weight: 800; letter-spacing: 1.3px; text-transform: uppercase; }
+.stat-box .sb-val { font-size: 26px; font-weight: 800; margin-top: 4px; letter-spacing: -0.5px; }
+.stat-box .sb-progress { height: 3px; background: #02010a; border-radius: 2px; margin-top: 8px; overflow: hidden; }
+.stat-box .sb-progress-fill { height: 100%; border-radius: 2px; transition: width 0.5s; }
 
 .placeholder {
   background: var(--surface);
@@ -669,10 +699,7 @@ input[type=number] { -moz-appearance: textfield; }
   font-size: 14px;
   line-height: 1.55;
 }
-.journal-entry .je-date {
-  color: var(--gold); font-size: 10px; margin-bottom: 6px;
-  text-transform: uppercase; letter-spacing: 1.2px; font-weight: 800;
-}
+.journal-entry .je-date { color: var(--gold); font-size: 10px; margin-bottom: 6px; text-transform: uppercase; letter-spacing: 1.2px; font-weight: 800; }
 
 .week-stat {
   display: flex; align-items: center; justify-content: space-between;
@@ -700,6 +727,7 @@ input[type=number] { -moz-appearance: textfield; }
 </head>
 <body>
 
+<div class="fireflies" id="fireflies"></div>
 <div class="toast-container" id="toastContainer"></div>
 
 <div class="levelup-overlay" id="levelupOverlay">
@@ -710,54 +738,7 @@ input[type=number] { -moz-appearance: textfield; }
 
 <div class="card-header">
   <div class="char-row">
-    <div class="avatar-wrap" id="avatarWrap">
-      <svg viewBox="0 0 100 100">
-        <defs>
-          <radialGradient id="av-bg" cx="35%" cy="30%">
-            <stop offset="0%" stop-color="#2a3350"/>
-            <stop offset="100%" stop-color="#131a2a"/>
-          </radialGradient>
-          <linearGradient id="armor-grad" x1="0" y1="0" x2="0" y2="1">
-            <stop offset="0%" stop-color="#4a5a8e"/>
-            <stop offset="100%" stop-color="#2a3350"/>
-          </linearGradient>
-          <linearGradient id="gold-trim" x1="0" y1="0" x2="1" y2="1">
-            <stop offset="0%" stop-color="#f0c674"/>
-            <stop offset="100%" stop-color="#b8944a"/>
-          </linearGradient>
-        </defs>
-        <circle cx="50" cy="50" r="50" fill="url(#av-bg)"/>
-        <!-- cape -->
-        <path d="M 18 90 Q 22 60 50 56 Q 78 60 82 90 Z" fill="#3a2846" opacity="0.85"/>
-        <!-- shoulders / armor -->
-        <path d="M 24 90 Q 24 68 50 62 Q 76 68 76 90 Z" fill="url(#armor-grad)" stroke="#5a6a8e" stroke-width="0.8"/>
-        <!-- gold trim on chest -->
-        <path d="M 40 74 L 60 74" stroke="url(#gold-trim)" stroke-width="1.5" stroke-linecap="round"/>
-        <circle cx="50" cy="80" r="2" fill="url(#gold-trim)"/>
-        <!-- neck -->
-        <rect x="44" y="54" width="12" height="11" fill="#b8946b"/>
-        <!-- head -->
-        <ellipse cx="50" cy="43" rx="16" ry="18" fill="#c9a37a"/>
-        <!-- hair - gray, swept -->
-        <path d="M 33 40 Q 30 20 50 18 Q 70 20 67 40 Q 65 30 55 28 Q 52 34 45 32 Q 38 32 33 40 Z" fill="#b8b8c4"/>
-        <path d="M 65 32 Q 70 30 69 38 Q 68 32 65 32 Z" fill="#a0a0ac"/>
-        <!-- eyebrows -->
-        <path d="M 40 40 L 44 39" stroke="#6b6b78" stroke-width="1.2" stroke-linecap="round"/>
-        <path d="M 56 39 L 60 40" stroke="#6b6b78" stroke-width="1.2" stroke-linecap="round"/>
-        <!-- eyes -->
-        <circle cx="44" cy="44.5" r="1.8" fill="#0f1420"/>
-        <circle cx="56" cy="44.5" r="1.8" fill="#0f1420"/>
-        <circle cx="44.5" cy="44" r="0.5" fill="#fff"/>
-        <circle cx="56.5" cy="44" r="0.5" fill="#fff"/>
-        <!-- mouth -->
-        <path d="M 46 51 Q 50 52.5 54 51" stroke="#7a5a3a" stroke-width="1" fill="none" stroke-linecap="round"/>
-        <!-- shoulder armor ornaments -->
-        <circle cx="30" cy="73" r="5.5" fill="#4a5a8e" stroke="#7a8aae" stroke-width="1"/>
-        <circle cx="70" cy="73" r="5.5" fill="#4a5a8e" stroke="#7a8aae" stroke-width="1"/>
-        <circle cx="30" cy="73" r="1.5" fill="url(#gold-trim)"/>
-        <circle cx="70" cy="73" r="1.5" fill="url(#gold-trim)"/>
-      </svg>
-    </div>
+    <div class="avatar-wrap" id="avatarWrap"></div>
     <div class="char-info">
       <div class="char-name" id="charName">Paladin</div>
       <div class="char-title" id="charTitle">Level 1 — The Awakened</div>
@@ -775,14 +756,26 @@ input[type=number] { -moz-appearance: textfield; }
     <span id="greetingSub">Your quest log for today.</span>
   </div>
 
-  <div class="section-title">Daily Trackers</div>
-  <div id="trackerList"></div>
+  <div class="section-title">Trackers</div>
+  <div class="trackers-grid" id="trackerList"></div>
 
-  <div class="section-title">Daily Quests</div>
-  <div class="task-list" id="dailyTasks"></div>
+  <button class="section-toggle" id="dailyToggle" data-target="dailySection">
+    <span class="st-label">Daily Quests</span>
+    <span class="st-count" id="dailyCount">0/5</span>
+    <span class="chevron">▾</span>
+  </button>
+  <div class="collapse-content" id="dailySection">
+    <div class="task-list" id="dailyTasks"></div>
+  </div>
 
-  <div class="section-title">One-Off Quests</div>
-  <div class="task-list" id="oneOffTasks"></div>
+  <button class="section-toggle" id="oneOffToggle" data-target="oneOffSection">
+    <span class="st-label">One-Off Quests</span>
+    <span class="st-count" id="oneOffCount">0</span>
+    <span class="chevron">▾</span>
+  </button>
+  <div class="collapse-content" id="oneOffSection">
+    <div class="task-list" id="oneOffTasks"></div>
+  </div>
 
   <button class="end-day-btn" id="endDayBtn">🌙 End Day</button>
 </div>
@@ -812,9 +805,9 @@ input[type=number] { -moz-appearance: textfield; }
   <div class="section-title">Attributes</div>
   <div class="stat-grid" id="statGrid"></div>
   <div class="section-title">Habit Streaks</div>
-  <div class="placeholder">🔥 Streak heatmap — v0.2</div>
+  <div class="placeholder">🔥 Streak heatmap — v0.3</div>
   <div class="section-title">Achievements</div>
-  <div class="placeholder">🏆 Badges unlock as you grow — v0.2</div>
+  <div class="placeholder">🏆 Badges unlock as you grow — v0.3</div>
 </div>
 
 <!-- STATS -->
@@ -826,7 +819,7 @@ input[type=number] { -moz-appearance: textfield; }
   <div class="section-title">Last 7 Days</div>
   <div id="weekSummary"></div>
   <div class="section-title">Charts</div>
-  <div class="placeholder">📈 EXP & category charts — v0.2</div>
+  <div class="placeholder">📈 EXP & category charts — v0.3</div>
 </div>
 
 <!-- JOURNAL -->
@@ -898,25 +891,20 @@ input[type=number] { -moz-appearance: textfield; }
 </div>
 
 <script>
-// ================= STATE =================
+// ================= CONFIG =================
 const STORAGE_KEY = 'questline_v2';
 
 const CATEGORIES = {
-  health:    { label: 'Health',        color: '#5ec27a', stat: 'VIT' },
-  work:      { label: 'Work',          color: '#f0a04b', stat: 'INT' },
-  studies:   { label: 'Studies',       color: '#5b9bd5', stat: 'INT' },
-  personal:  { label: 'Personal',      color: '#a78bfa', stat: 'WIS' },
-  rel:       { label: 'Relationships', color: '#f28c8c', stat: 'CHA' }
+  health:    { label: 'Health',        color: '#10b981', stat: 'VIT' },
+  work:      { label: 'Work',          color: '#f59e0b', stat: 'INT' },
+  studies:   { label: 'Studies',       color: '#3b82f6', stat: 'INT' },
+  personal:  { label: 'Personal',      color: '#a855f7', stat: 'WIS' },
+  rel:       { label: 'Relationships', color: '#f43f5e', stat: 'CHA' }
 };
 
 const STAT_KEYS = ['STR','INT','WIS','CHA','VIT','DEX'];
-const STAT_THRESHOLD = 50; // EXP per stat point — harder to gain
-
-const TITLES = [
-  'The Awakened', 'The Steady', 'The Determined', 'The Consistent',
-  'The Disciplined', 'The Resilient', 'The Unbroken', 'The Radiant',
-  'The Ascendant', 'The Legend'
-];
+const STAT_THRESHOLD = 50;
+const TITLES = ['The Awakened','The Steady','The Determined','The Consistent','The Disciplined','The Resilient','The Unbroken','The Radiant','The Ascendant','The Legend'];
 
 const DAILY_TASKS = [
   { id: 'med-adhd',    title: 'ADHD Meds',           cat: 'health',   stat: 'VIT', exp: 6 },
@@ -926,23 +914,58 @@ const DAILY_TASKS = [
   { id: 'disconnect',  title: 'Disconnect Activity', cat: 'personal', stat: 'WIS', exp: 12 }
 ];
 
-// Goal-based trackers — EXP awarded ONCE per day when target reached
 const TRACKERS = {
-  water:    { label: 'Water',    icon: '💧', target: 3,    unit: 'L',  step: 0.25, exp: 20, stat: 'VIT' },
-  steps:    { label: 'Steps',    icon: '👟', target: 7000, unit: '',   step: 500,  exp: 20, stat: 'STR' },
-  calories: { label: 'Calories', icon: '🍽️', target: 2100, unit: '',   step: 100,  exp: 15, stat: 'VIT', range: 0.1 },
-  sleep:    { label: 'Sleep',    icon: '😴', target: 7,    unit: 'h',  step: 0.5,  exp: 20, stat: 'VIT' }
+  water:    { label: 'Water',    icon: '💧', target: 3,    unit: 'L',  step: 0.25, exp: 20, stat: 'VIT', buttons: [{d: 0.25, l: '+250'}, {d: 0.5, l: '+500'}] },
+  steps:    { label: 'Steps',    icon: '👟', target: 7000, unit: '',   step: 500,  exp: 20, stat: 'STR', buttons: [{d: 500, l: '+500'}, {d: 1000, l: '+1k'}] },
+  calories: { label: 'Calories', icon: '🍽️', target: 2100, unit: '',   step: 100,  exp: 15, stat: 'VIT', range: 0.1, buttons: [{d: 100, l: '+100'}, {d: 500, l: '+500'}] },
+  sleep:    { label: 'Sleep',    icon: '😴', target: 7,    unit: 'h',  step: 0.5,  exp: 20, stat: 'VIT', buttons: [{d: 0.5, l: '+0.5'}, {d: -0.5, l: '−'}] }
 };
 
+const PALADIN_SVG = `<svg viewBox="0 0 32 32" shape-rendering="crispEdges" preserveAspectRatio="xMidYMid meet" xmlns="http://www.w3.org/2000/svg">
+  <rect x="11" y="2" width="10" height="1" fill="#8a8a96"/>
+  <rect x="9" y="3" width="14" height="1" fill="#a8a8b4"/>
+  <rect x="7" y="4" width="18" height="2" fill="#b8b8c4"/>
+  <rect x="6" y="6" width="20" height="2" fill="#a8a8b4"/>
+  <rect x="8" y="8" width="16" height="6" fill="#c9a37a"/>
+  <rect x="9" y="14" width="14" height="1" fill="#b8946b"/>
+  <rect x="6" y="8" width="2" height="6" fill="#a8a8b4"/>
+  <rect x="24" y="8" width="2" height="6" fill="#a8a8b4"/>
+  <rect x="11" y="9" width="3" height="1" fill="#6b6b78"/>
+  <rect x="18" y="9" width="3" height="1" fill="#6b6b78"/>
+  <rect x="11" y="10" width="2" height="2" fill="#0f1420"/>
+  <rect x="19" y="10" width="2" height="2" fill="#0f1420"/>
+  <rect x="11" y="10" width="1" height="1" fill="#ffffff"/>
+  <rect x="19" y="10" width="1" height="1" fill="#ffffff"/>
+  <rect x="15" y="11" width="2" height="1" fill="#b8946b"/>
+  <rect x="14" y="13" width="4" height="1" fill="#7a5a3a"/>
+  <rect x="14" y="15" width="4" height="2" fill="#b8946b"/>
+  <rect x="6" y="17" width="20" height="2" fill="#3a4a6e"/>
+  <rect x="4" y="19" width="24" height="12" fill="#2a3350"/>
+  <rect x="2" y="17" width="4" height="6" fill="#3a4a6e"/>
+  <rect x="26" y="17" width="4" height="6" fill="#3a4a6e"/>
+  <rect x="1" y="18" width="2" height="3" fill="#4a5a8e"/>
+  <rect x="29" y="18" width="2" height="3" fill="#4a5a8e"/>
+  <rect x="2" y="17" width="4" height="1" fill="#ffd700"/>
+  <rect x="26" y="17" width="4" height="1" fill="#ffd700"/>
+  <rect x="13" y="22" width="6" height="1" fill="#ffd700"/>
+  <rect x="14" y="23" width="4" height="1" fill="#c79a4b"/>
+  <rect x="15" y="24" width="2" height="2" fill="#7c9eff"/>
+  <rect x="13" y="27" width="6" height="1" fill="#ffd700"/>
+  <rect x="6" y="29" width="20" height="1" fill="#ffd700"/>
+  <rect x="5" y="30" width="22" height="1" fill="#c79a4b"/>
+</svg>`;
+
+// ================= UTILS =================
 function todayStr() {
   const d = new Date();
   return d.getFullYear() + '-' + String(d.getMonth()+1).padStart(2,'0') + '-' + String(d.getDate()).padStart(2,'0');
 }
-
-function expForLevel(level) {
-  return 150 + (level - 1) * 60;
+function expForLevel(level) { return 150 + (level - 1) * 60; }
+function escapeHtml(s) {
+  return String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 }
 
+// ================= STATE =================
 function defaultState() {
   return {
     player: {
@@ -965,7 +988,8 @@ function defaultState() {
       sleep: 0, sleepRewarded: false
     },
     history: [],
-    journal: []
+    journal: [],
+    ui: { dailyOpen: false, oneOffOpen: false }
   };
 }
 
@@ -981,10 +1005,9 @@ function loadState() {
     if (!state.daily) state.daily = defaultState().daily;
     if (!state.history) state.history = [];
     if (!state.journal) state.journal = [];
-    // New day reset
+    if (!state.ui) state.ui = { dailyOpen: false, oneOffOpen: false };
     if (state.daily.date !== todayStr()) {
-      const d = defaultState().daily;
-      state.daily = d;
+      state.daily = defaultState().daily;
       state.tasks.forEach(t => {
         if (t.recurring) { t.completedToday = false; t.rewardedToday = false; }
       });
@@ -995,19 +1018,15 @@ function loadState() {
     state = defaultState();
   }
 }
-
 function saveState() {
   try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); }
   catch (e) { console.error('Save error', e); }
 }
 
-// ================= EXP / STAT =================
-function getStat(key) {
-  return Math.floor((state.player.stat_exp[key] || 0) / STAT_THRESHOLD);
-}
-function getStatProgress(key) {
-  return ((state.player.stat_exp[key] || 0) % STAT_THRESHOLD) / STAT_THRESHOLD;
-}
+// ================= STATS =================
+function getStat(key) { return Math.floor((state.player.stat_exp[key] || 0) / STAT_THRESHOLD); }
+function getStatProgress(key) { return ((state.player.stat_exp[key] || 0) % STAT_THRESHOLD) / STAT_THRESHOLD; }
+function getTitle() { return TITLES[Math.min(state.player.level - 1, TITLES.length - 1)]; }
 
 function addExp(amount, stat) {
   state.player.exp += amount;
@@ -1024,10 +1043,6 @@ function addExp(amount, stat) {
   renderAll();
 }
 
-function getTitle() {
-  return TITLES[Math.min(state.player.level - 1, TITLES.length - 1)];
-}
-
 // ================= UI HELPERS =================
 function toast(msg) {
   const el = document.createElement('div');
@@ -1038,8 +1053,8 @@ function toast(msg) {
 }
 
 function confetti(x, y) {
-  const colors = ['#f0c674', '#7c9eff', '#5ec27a', '#f28c8c', '#a78bfa'];
-  for (let i = 0; i < 10; i++) {
+  const colors = ['#ffd700', '#a855f7', '#10b981', '#f43f5e', '#3b82f6'];
+  for (let i = 0; i < 12; i++) {
     const el = document.createElement('div');
     el.className = 'confetti-piece';
     el.style.left = x + 'px';
@@ -1059,20 +1074,29 @@ function showLevelUp() {
   overlay.classList.add('show');
 }
 
-function escapeHtml(s) {
-  return String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+// ================= FIREFLIES =================
+function createFireflies() {
+  const container = document.getElementById('fireflies');
+  for (let i = 0; i < 7; i++) {
+    const ff = document.createElement('div');
+    ff.className = 'firefly';
+    ff.style.left = (10 + Math.random() * 80) + '%';
+    ff.style.bottom = (5 + Math.random() * 40) + '%';
+    ff.style.animationDelay = (Math.random() * 8) + 's';
+    ff.style.animationDuration = (6 + Math.random() * 5) + 's';
+    container.appendChild(ff);
+  }
 }
 
 // ================= RENDER =================
 function renderAll() {
   renderHeader();
   renderTrackers();
-  renderDaily();
-  renderOneOff();
-  renderAllQuests();
+  renderTasks();
   renderCharacter();
   renderJournal();
   renderStats();
+  renderCollapseState();
 }
 
 function renderHeader() {
@@ -1093,10 +1117,12 @@ function renderHeader() {
   });
 
   const aw = document.getElementById('avatarWrap');
-  const colors = ['#7c9eff','#a78bfa','#f0a04b','#5ec27a','#f28c8c','#f0c674'];
+  aw.innerHTML = PALADIN_SVG;
+  const colors = ['#a855f7','#3b82f6','#10b981','#f59e0b','#f43f5e','#ffd700'];
   const c = colors[(state.player.level - 1) % colors.length];
   aw.style.borderColor = c;
   aw.style.boxShadow = `0 0 ${14 + Math.min(state.player.level * 3, 44)}px ${c}88`;
+  aw.style.color = c;
 }
 
 function renderTrackers() {
@@ -1106,99 +1132,59 @@ function renderTrackers() {
     const val = state.daily[key] || 0;
     const rewarded = state.daily[key + 'Rewarded'];
     const pct = Math.min(100, (val / t.target) * 100);
-
-    const card = document.createElement('div');
-    card.className = 'tracker-card' + (rewarded ? ' rewarded' : '');
-
-    const valDisplay = key === 'steps' || key === 'calories'
+    const displayVal = key === 'steps' || key === 'calories'
       ? Math.round(val)
       : (Math.round(val * 100) / 100);
 
+    const card = document.createElement('div');
+    card.className = 'tracker-mini' + (rewarded ? ' rewarded' : '');
     card.innerHTML = `
-      <div class="tc-header">
-        <div class="tc-icon">${t.icon}</div>
-        <div class="tc-body">
-          <div class="tc-label">${t.label}</div>
-          <div class="tc-value">
-            <span data-val>${valDisplay}</span>
-            <span class="tc-target">/ ${t.target}${t.unit}</span>
-          </div>
-        </div>
-        <div class="tc-exp ${rewarded ? 'claimed' : ''}">${rewarded ? '✓ +'+t.exp : '+'+t.exp+' EXP'}</div>
+      <div class="tm-top">
+        <span class="tm-icon">${t.icon}</span>
+        <span class="tm-label">${t.label}</span>
+        <span class="tm-exp ${rewarded ? 'claimed' : ''}">${rewarded ? '✓' : '+'+t.exp}</span>
       </div>
-      <div class="tc-progress">
-        <div class="tc-progress-fill ${rewarded ? 'done' : ''}" style="width:${pct}%"></div>
+      <div class="tm-value-row">
+        <input class="tm-input" type="number" data-key="${key}" value="${displayVal}" step="${t.step}">
+        <span class="tm-target">/${t.target}${t.unit}</span>
       </div>
-      <div class="tc-actions" data-actions></div>
+      <div class="tm-progress">
+        <div class="tm-fill ${rewarded ? 'done' : ''}" style="width:${pct}%"></div>
+      </div>
+      <div class="tm-actions">
+        ${t.buttons.map(b => `<button class="tm-btn" data-key="${key}" data-d="${b.d}">${b.l}</button>`).join('')}
+      </div>
     `;
-
-    const actions = card.querySelector('[data-actions]');
-
-    if (key === 'water') {
-      actions.innerHTML = `
-        <button class="tc-btn tc-btn-minus" data-adj="-0.25">−</button>
-        <button class="tc-btn" data-add="0.25">+ 250ml</button>
-        <button class="tc-btn" data-add="0.5">+ 500ml</button>
-      `;
-    } else if (key === 'steps') {
-      actions.innerHTML = `
-        <button class="tc-btn tc-btn-minus" data-adj="-500">−</button>
-        <input class="tc-input" type="number" placeholder="exact" value="${val || ''}">
-        <button class="tc-btn" data-add="500">+500</button>
-        <button class="tc-btn" data-add="1000">+1k</button>
-      `;
-    } else if (key === 'calories') {
-      actions.innerHTML = `
-        <input class="tc-input" type="number" placeholder="total kcal" value="${val || ''}">
-        <button class="tc-btn" data-add="100">+100</button>
-      `;
-    } else if (key === 'sleep') {
-      actions.innerHTML = `
-        <button class="tc-btn tc-btn-minus" data-adj="-0.5">−</button>
-        <input class="tc-input" type="number" placeholder="hours" step="0.5" value="${val || ''}">
-        <button class="tc-btn" data-add="0.5">+0.5</button>
-      `;
-    }
-
-    card.querySelectorAll('[data-add]').forEach(b => {
-      b.addEventListener('click', (e) => {
-        e.stopPropagation();
-        adjustTracker(key, parseFloat(b.dataset.add));
-      });
-    });
-    card.querySelectorAll('[data-adj]').forEach(b => {
-      b.addEventListener('click', (e) => {
-        e.stopPropagation();
-        adjustTracker(key, parseFloat(b.dataset.adj));
-      });
-    });
-    const input = card.querySelector('.tc-input');
-    if (input) {
-      input.addEventListener('change', () => {
-        const v = parseFloat(input.value) || 0;
-        state.daily[key] = Math.max(0, v);
-        saveState();
-        checkGoal(key);
-        renderAll();
-      });
-    }
-
     list.appendChild(card);
+  });
+
+  // Bind inputs
+  list.querySelectorAll('.tm-input').forEach(inp => {
+    inp.addEventListener('change', () => {
+      const k = inp.dataset.key;
+      let v = parseFloat(inp.value) || 0;
+      if (v < 0) v = 0;
+      state.daily[k] = v;
+      saveState();
+      checkGoal(k);
+      renderAll();
+    });
+  });
+  // Bind +/- buttons
+  list.querySelectorAll('.tm-btn').forEach(btn => {
+    btn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      adjustTracker(btn.dataset.key, parseFloat(btn.dataset.d));
+    });
   });
 }
 
 function adjustTracker(key, delta) {
   const t = TRACKERS[key];
-  const current = state.daily[key] || 0;
-  let next = current + delta;
+  let cur = state.daily[key] || 0;
+  let next = cur + delta;
   if (next < 0) next = 0;
-  if (delta > 0) {
-    // Snap to reasonable increments
-    next = Math.round(next / t.step) * t.step;
-  } else {
-    next = Math.max(0, Math.round(next / t.step) * t.step);
-  }
-  // Prevent overshooting badly on water
+  next = Math.round(next / t.step) * t.step;
   if (key === 'water' && next > 10) next = 10;
   state.daily[key] = Math.round(next * 100) / 100;
   saveState();
@@ -1220,35 +1206,36 @@ function checkGoal(key) {
     state.daily[key + 'Rewarded'] = true;
     addExp(t.exp, t.stat);
     toast(`🎯 ${t.label} goal! +${t.exp} EXP`);
-    const rect = document.querySelector('.tracker-card.rewarded');
-    if (rect) confetti(window.innerWidth - 80, 200);
+    confetti(window.innerWidth - 60, 200);
   }
 }
 
-function renderDaily() {
-  const list = document.getElementById('dailyTasks');
-  list.innerHTML = '';
-  state.tasks.filter(t => t.recurring).forEach(t => list.appendChild(taskElement(t)));
-}
+function renderTasks() {
+  // Daily
+  const dailyList = document.getElementById('dailyTasks');
+  dailyList.innerHTML = '';
+  const daily = state.tasks.filter(t => t.recurring);
+  daily.forEach(t => dailyList.appendChild(taskElement(t)));
+  const doneCount = daily.filter(t => t.completedToday).length;
+  document.getElementById('dailyCount').textContent = `${doneCount}/${daily.length}`;
 
-function renderOneOff() {
-  const list = document.getElementById('oneOffTasks');
-  list.innerHTML = '';
+  // One-off
+  const oneOffList = document.getElementById('oneOffTasks');
+  oneOffList.innerHTML = '';
   const oneOff = state.tasks.filter(t => !t.recurring && !t.completedToday);
   if (oneOff.length === 0) {
-    list.innerHTML = '<div style="color:var(--dim);font-size:13px;padding:10px 4px;font-weight:500;">No one-off quests today. Tap + on the Quests tab to add.</div>';
+    oneOffList.innerHTML = '<div style="color:var(--dim);font-size:13px;padding:10px 4px;text-align:center;">No one-off quests. Add from Quests tab.</div>';
   }
-  oneOff.forEach(t => list.appendChild(taskElement(t)));
-}
+  oneOff.forEach(t => oneOffList.appendChild(taskElement(t)));
+  document.getElementById('oneOffCount').textContent = oneOff.length;
 
-function renderAllQuests() {
-  const list = document.getElementById('allQuests');
-  list.innerHTML = '';
+  // All
+  const allList = document.getElementById('allQuests');
+  allList.innerHTML = '';
   if (state.tasks.length === 0) {
-    list.innerHTML = '<div class="placeholder">No quests yet. Tap + to add one.</div>';
-    return;
+    allList.innerHTML = '<div class="placeholder">No quests yet. Tap + to add one.</div>';
   }
-  state.tasks.forEach(t => list.appendChild(taskElement(t)));
+  state.tasks.forEach(t => allList.appendChild(taskElement(t)));
 }
 
 function taskElement(t) {
@@ -1267,11 +1254,11 @@ function taskElement(t) {
     </div>
     <div class="task-exp">+${t.exp}</div>
   `;
-  div.addEventListener('click', (e) => {
-    toggleTask(t.id);
+  div.addEventListener('click', () => {
     const r = div.getBoundingClientRect();
-    if (!t.completedToday) return; // only confetti on complete
-    confetti(r.right - 30, r.top + 20);
+    const wasDone = t.completedToday;
+    toggleTask(t.id);
+    if (!wasDone) confetti(r.right - 30, r.top + 20);
   });
   return div;
 }
@@ -1280,7 +1267,6 @@ function toggleTask(id) {
   const t = state.tasks.find(x => x.id === id);
   if (!t) return;
   t.completedToday = !t.completedToday;
-  // Reward ONLY first time completing per day
   if (t.completedToday && !t.rewardedToday) {
     t.rewardedToday = true;
     addExp(t.exp, t.stat);
@@ -1293,16 +1279,15 @@ function toggleTask(id) {
 }
 
 function renderCharacter() {
-  document.getElementById('bigAvatar').innerHTML = document.getElementById('avatarWrap').innerHTML;
+  document.getElementById('bigAvatar').innerHTML = PALADIN_SVG;
   document.getElementById('charTitleBig').textContent = `Level ${state.player.level} — ${getTitle()}`;
   document.getElementById('charExpBig').textContent = `${state.player.exp} / ${state.player.expToNext} EXP`;
 
-  // Update big avatar border
   const big = document.getElementById('bigAvatar');
-  const colors = ['#7c9eff','#a78bfa','#f0a04b','#5ec27a','#f28c8c','#f0c674'];
+  const colors = ['#a855f7','#3b82f6','#10b981','#f59e0b','#f43f5e','#ffd700'];
   const c = colors[(state.player.level - 1) % colors.length];
   big.style.borderColor = c;
-  big.style.boxShadow = `0 0 ${40 + Math.min(state.player.level * 4, 80)}px ${c}66, inset 0 0 30px rgba(124,158,255,0.08)`;
+  big.style.boxShadow = `0 0 ${40 + Math.min(state.player.level * 4, 80)}px ${c}66, inset 0 0 30px rgba(168,85,247,0.08)`;
 
   const grid = document.getElementById('statGrid');
   grid.innerHTML = '';
@@ -1329,8 +1314,7 @@ function renderJournal() {
     return;
   }
   list.innerHTML = '';
-  const reversed = [...state.journal].reverse();
-  reversed.forEach(j => {
+  [...state.journal].reverse().forEach(j => {
     const el = document.createElement('div');
     el.className = 'journal-entry';
     el.innerHTML = `<div class="je-date">${j.date} · ${j.time || ''}</div>${escapeHtml(j.text)}`;
@@ -1351,105 +1335,5 @@ function renderStats() {
   }
   el.innerHTML = `
     <div class="week-stat"><span class="ws-label">Days tracked</span><span class="ws-val" style="color:var(--gold);">${days} / 7</span></div>
-    <div class="week-stat"><span class="ws-label">Total EXP earned</span><span class="ws-val" style="color:var(--accent);">${totalExp}</span></div>
-    <div class="week-stat"><span class="ws-label">Quests completed</span><span class="ws-val" style="color:var(--health);">${totalTasks}</span></div>
-    <div class="week-stat"><span class="ws-label">Level</span><span class="ws-val" style="color:var(--gold);">${state.player.level}</span></div>
-  `;
-}
-
-// ================= NAV =================
-document.querySelectorAll('.nav-btn').forEach(btn => {
-  btn.addEventListener('click', () => {
-    document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
-    document.querySelectorAll('.view').forEach(v => v.classList.remove('active'));
-    btn.classList.add('active');
-    document.getElementById('view-' + btn.dataset.view).classList.add('active');
-  });
-});
-
-// ================= ADD TASK =================
-const addTaskModal = document.getElementById('addTaskModal');
-document.getElementById('fabQuests').addEventListener('click', () => {
-  addTaskModal.classList.add('show');
-  setTimeout(() => document.getElementById('newTaskTitle').focus(), 120);
-});
-document.getElementById('cancelTaskBtn').addEventListener('click', () => {
-  addTaskModal.classList.remove('show');
-  document.getElementById('newTaskTitle').value = '';
-});
-document.getElementById('saveTaskBtn').addEventListener('click', () => {
-  const title = document.getElementById('newTaskTitle').value.trim();
-  if (!title) return;
-  const cat = document.getElementById('newTaskCat').value;
-  const exp = parseInt(document.getElementById('newTaskDiff').value, 10);
-  state.tasks.push({
-    id: 'task-' + Date.now(),
-    title, cat, stat: CATEGORIES[cat].stat, exp,
-    recurring: false,
-    completedToday: false, rewardedToday: false,
-    streak: 0, lastCompleted: null
-  });
-  saveState();
-  renderAll();
-  addTaskModal.classList.remove('show');
-  document.getElementById('newTaskTitle').value = '';
-  toast(`Quest added`);
-});
-
-// ================= END DAY =================
-const endDayModal = document.getElementById('endDayModal');
-document.getElementById('endDayBtn').addEventListener('click', () => {
-  endDayModal.classList.add('show');
-  setTimeout(() => document.getElementById('journalInput').focus(), 120);
-});
-document.getElementById('cancelEndDayBtn').addEventListener('click', () => {
-  endDayModal.classList.remove('show');
-});
-document.getElementById('saveJournalBtn').addEventListener('click', () => {
-  const text = document.getElementById('journalInput').value.trim();
-  if (!text) return;
-  const now = new Date();
-  const time = String(now.getHours()).padStart(2,'0') + ':' + String(now.getMinutes()).padStart(2,'0');
-  state.journal.push({ date: todayStr(), time, text });
-
-  // Snapshot daily stats
-  const todayExp = state.tasks
-    .filter(t => t.completedToday && t.rewardedToday)
-    .reduce((s,t) => s + t.exp, 0);
-  const trackerExp = Object.keys(TRACKERS)
-    .filter(k => state.daily[k + 'Rewarded'])
-    .reduce((s, k) => s + TRACKERS[k].exp, 0);
-  const todayTasks = state.tasks.filter(t => t.completedToday).length;
-  const total = todayExp + trackerExp;
-
-  const existing = state.history.find(h => h.date === todayStr());
-  if (existing) { existing.exp = total; existing.tasksCompleted = todayTasks; }
-  else { state.history.push({ date: todayStr(), exp: total, tasksCompleted: todayTasks }); }
-
-  saveState();
-  endDayModal.classList.remove('show');
-  document.getElementById('journalInput').value = '';
-  toast('Day complete. Rest well.');
-  renderAll();
-});
-
-// ================= GREETING =================
-function updateGreeting() {
-  const h = new Date().getHours();
-  let g = 'Good evening';
-  if (h < 12) g = 'Good morning';
-  else if (h < 18) g = 'Good afternoon';
-  document.getElementById('greetingTitle').textContent = `${g}, ${state.player.name}.`;
-}
-
-// ================= BOOT =================
-loadState();
-updateGreeting();
-renderAll();
-
-document.addEventListener('visibilitychange', () => {
-  if (document.visibilityState === 'hidden') saveState();
-});
-</script>
-</body>
-</html>
+    <div class="week-stat"><span class="ws-label">Total EXP earned</span><span class="ws-val" style="color:var(--purple);">${totalExp}</span></div>
+    <div class="week-stat"><span class="ws-label">Quests completed</span><span class="ws-val
